@@ -53,25 +53,164 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
 });
 
 document.querySelectorAll('form[data-quiz]').forEach(form => {
+  form.querySelectorAll('fieldset').forEach((group, groupIndex) => {
+    const labels = [...group.querySelectorAll('label')].filter(label =>
+      label.querySelector('input[type="radio"]')
+    );
+    if (!labels.length) return;
+
+    const instructions = document.createElement('p');
+    instructions.className = 'drag-instructions';
+    instructions.textContent = 'Arrastra una opción a la zona de respuesta. En móvil o con teclado, selecciona una opción y activa la zona.';
+
+    const answer = document.createElement('div');
+    answer.className = 'drag-answer-slot';
+    answer.dataset.answerSlot = '';
+    answer.tabIndex = 0;
+    answer.setAttribute('role', 'group');
+    answer.setAttribute('aria-label', 'Zona de respuesta. Selecciona una opción y activa esta zona para colocarla.');
+    answer.textContent = 'Suelta aquí tu respuesta';
+
+    const bank = document.createElement('div');
+    bank.className = 'puzzle-pieces drag-options';
+    bank.setAttribute('aria-label', 'Opciones disponibles');
+
+    const pieces = labels.map((label, optionIndex) => {
+      const input = label.querySelector('input[type="radio"]');
+      const piece = document.createElement('button');
+      piece.type = 'button';
+      piece.className = 'puzzle-piece drag-option';
+      piece.draggable = true;
+      piece.dataset.optionId = `quiz-${groupIndex}-${optionIndex}`;
+      piece.dataset.correct = input.dataset.correct === 'true' ? 'true' : 'false';
+      piece.textContent = label.textContent.trim();
+      piece.setAttribute('aria-label', `Seleccionar opción: ${piece.textContent}`);
+      bank.appendChild(piece);
+      label.remove();
+      return piece;
+    });
+
+    const legend = group.querySelector('legend');
+    if (legend) {
+      legend.insertAdjacentElement('afterend', instructions);
+      instructions.insertAdjacentElement('afterend', answer);
+    } else {
+      group.prepend(answer);
+      group.prepend(instructions);
+    }
+    answer.insertAdjacentElement('afterend', bank);
+
+    let selectedPiece = null;
+    function clearSelection() {
+      if (selectedPiece) selectedPiece.classList.remove('is-selected');
+      selectedPiece = null;
+    }
+    function returnToBank(piece) {
+      bank.appendChild(piece);
+      answer.classList.remove('has-piece');
+      answer.textContent = 'Suelta aquí tu respuesta';
+      answer.dataset.answered = 'false';
+      answer.setAttribute('aria-label', 'Zona de respuesta. Selecciona una opción y activa esta zona para colocarla.');
+    }
+    function placePiece(piece) {
+      const existing = answer.querySelector('[data-option-id]');
+      if (existing && existing !== piece) bank.appendChild(existing);
+      answer.textContent = '';
+      answer.appendChild(piece);
+      answer.classList.add('has-piece');
+      answer.dataset.answered = 'true';
+      answer.setAttribute('aria-label', `Respuesta seleccionada: ${piece.textContent}. Activa para quitarla.`);
+      clearSelection();
+    }
+
+    pieces.forEach(piece => {
+      piece.addEventListener('click', event => {
+        event.stopPropagation();
+        if (piece.parentElement === answer) {
+          returnToBank(piece);
+          clearSelection();
+          return;
+        }
+        clearSelection();
+        selectedPiece = piece;
+        piece.classList.add('is-selected');
+      });
+      piece.addEventListener('dragstart', event => {
+        clearSelection();
+        event.dataTransfer.setData('text/plain', piece.dataset.optionId);
+        event.dataTransfer.effectAllowed = 'move';
+      });
+    });
+
+    answer.addEventListener('click', () => {
+      if (selectedPiece) {
+        placePiece(selectedPiece);
+      } else {
+        const existing = answer.querySelector('[data-option-id]');
+        if (existing) returnToBank(existing);
+      }
+    });
+    answer.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        answer.click();
+      }
+    });
+    answer.addEventListener('dragover', event => {
+      event.preventDefault();
+      answer.classList.add('is-over');
+    });
+    answer.addEventListener('dragleave', () => answer.classList.remove('is-over'));
+    answer.addEventListener('drop', event => {
+      event.preventDefault();
+      answer.classList.remove('is-over');
+      const optionId = event.dataTransfer.getData('text/plain');
+      const piece = pieces.find(item => item.dataset.optionId === optionId);
+      if (piece) placePiece(piece);
+    });
+    bank.addEventListener('dragover', event => event.preventDefault());
+    bank.addEventListener('drop', event => {
+      event.preventDefault();
+      const optionId = event.dataTransfer.getData('text/plain');
+      const piece = pieces.find(item => item.dataset.optionId === optionId);
+      if (piece) returnToBank(piece);
+    });
+  });
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     let score = 0;
     const groups = [...form.querySelectorAll('fieldset')];
 
     groups.forEach(group => {
-      const chosen = group.querySelector('input:checked');
+      const chosen = group.querySelector('.drag-answer-slot [data-option-id]');
       const feedback = group.querySelector('[role="status"]');
-      const correct = chosen && chosen.dataset.correct === 'true';
+      const correct = Boolean(chosen && chosen.dataset.correct === 'true');
       if (correct) score++;
       const prefix = correct ? 'Correcto. ' : 'Revisa tu respuesta. ';
-      feedback.textContent = prefix + group.dataset.explanation;
+      if (feedback) feedback.textContent = prefix + group.dataset.explanation;
     });
 
-    form.querySelector('[data-result]').textContent =
-      `Resultado: ${score} de ${groups.length}. Puedes cambiar tus respuestas y volver a revisar.`;
+    const result = form.querySelector('[data-result]');
+    if (result) {
+      result.textContent =
+        `Resultado: ${score} de ${groups.length}. Puedes cambiar tus respuestas y volver a revisar.`;
+    }
   });
 
   form.addEventListener('reset', () => {
+    form.querySelectorAll('.drag-answer-slot').forEach(answer => {
+      const bank = answer.parentElement.querySelector('.drag-options');
+      const piece = answer.querySelector('[data-option-id]');
+      if (piece && bank) bank.appendChild(piece);
+      answer.classList.remove('has-piece', 'is-over');
+      answer.dataset.answered = 'false';
+      answer.setAttribute('aria-label', 'Zona de respuesta. Selecciona una opción y activa esta zona para colocarla.');
+      answer.textContent = 'Suelta aquí tu respuesta';
+    });
+    form.querySelectorAll('.drag-option.is-selected').forEach(piece => {
+      piece.classList.remove('is-selected');
+    });
     form.querySelectorAll('[role="status"]').forEach(element => {
       element.textContent = '';
     });
@@ -79,14 +218,149 @@ document.querySelectorAll('form[data-quiz]').forEach(form => {
 });
 
 document.querySelectorAll('[data-matching]').forEach(matching => {
-  const selects = [...matching.querySelectorAll('select[data-match]')];
   const rows = [...matching.querySelectorAll('.matching-row')];
   const feedback = matching.querySelector('[data-matching-feedback]');
   const checkButton = matching.querySelector('[data-matching-check]');
   const resetButton = matching.querySelector('[data-matching-reset]');
+  const selects = [...matching.querySelectorAll('select[data-match]')];
+  if (!selects.length) return;
+
+  const bank = document.createElement('div');
+  bank.className = 'puzzle-pieces drag-options';
+  bank.setAttribute('aria-label', 'Opciones para relacionar');
+  const options = [...selects[0].options].filter(option => option.value);
+  const pieces = options.map((option, index) => {
+    const piece = document.createElement('button');
+    piece.type = 'button';
+    piece.className = 'puzzle-piece drag-option';
+    piece.draggable = true;
+    piece.dataset.matchValue = option.value;
+    piece.dataset.optionId = `matching-${index}`;
+    piece.textContent = option.textContent.trim();
+    piece.setAttribute('aria-label', `Seleccionar opción: ${piece.textContent}`);
+    bank.appendChild(piece);
+    return piece;
+  });
+
+  const instructions = document.createElement('p');
+  instructions.className = 'drag-instructions';
+  instructions.textContent = 'Arrastra cada opción a la situación correspondiente. En móvil o con teclado, selecciona una opción y activa una zona.';
+  rows[0].before(instructions);
+  rows.forEach((row, index) => {
+    const select = row.querySelector('select[data-match]');
+    const prompt = row.querySelector('span');
+    const label = document.createElement('div');
+    label.className = 'drag-answer-slot';
+    label.dataset.matchSlot = '';
+    label.dataset.match = select.dataset.match;
+    label.dataset.rowIndex = String(index);
+    label.tabIndex = 0;
+    label.setAttribute('role', 'group');
+    label.setAttribute('aria-label', `${prompt.textContent} Zona para soltar una opción.`);
+    label.textContent = 'Suelta aquí';
+    const rowContainer = document.createElement('div');
+    rowContainer.className = row.className;
+    row.replaceWith(rowContainer);
+    rowContainer.append(prompt, label);
+    rows[index] = rowContainer;
+  });
+  rows[rows.length - 1].insertAdjacentElement('afterend', bank);
+
+  let selectedPiece = null;
+  function clearSelection() {
+    if (selectedPiece) selectedPiece.classList.remove('is-selected');
+    selectedPiece = null;
+  }
+  function clearSlot(slot) {
+    slot.classList.remove('has-piece', 'is-correct', 'is-wrong', 'is-over');
+    slot.textContent = 'Suelta aquí';
+    slot.dataset.answered = 'false';
+    slot.setAttribute(
+      'aria-label',
+      `${rows[Number(slot.dataset.rowIndex)].querySelector('span').textContent} Zona para soltar una opción.`
+    );
+  }
+  function returnToBank(piece) {
+    const oldSlot = piece.parentElement;
+    if (oldSlot && oldSlot.matches('[data-match-slot]')) clearSlot(oldSlot);
+    bank.appendChild(piece);
+  }
+  function placePiece(piece, slot) {
+    const alreadyPlaced = matching.querySelector(`[data-match-slot] [data-option-id="${piece.dataset.optionId}"]`);
+    if (alreadyPlaced && alreadyPlaced !== piece) {
+      const oldSlot = alreadyPlaced.parentElement;
+      clearSlot(oldSlot);
+      bank.appendChild(alreadyPlaced);
+    }
+    const occupying = slot.querySelector('[data-option-id]');
+    if (occupying && occupying !== piece) bank.appendChild(occupying);
+    slot.textContent = '';
+    slot.appendChild(piece);
+    slot.classList.add('has-piece');
+    slot.classList.remove('is-correct', 'is-wrong');
+    slot.dataset.answered = 'true';
+    slot.setAttribute('aria-label', `Respuesta: ${piece.textContent}. Activa para quitarla.`);
+    clearSelection();
+  }
+
+  pieces.forEach(piece => {
+    piece.addEventListener('click', event => {
+      event.stopPropagation();
+      if (piece.parentElement.matches('[data-match-slot]')) {
+        returnToBank(piece);
+        clearSelection();
+        return;
+      }
+      clearSelection();
+      selectedPiece = piece;
+      piece.classList.add('is-selected');
+    });
+    piece.addEventListener('dragstart', event => {
+      clearSelection();
+      event.dataTransfer.setData('text/plain', piece.dataset.optionId);
+      event.dataTransfer.effectAllowed = 'move';
+    });
+  });
+
+  const slots = [...matching.querySelectorAll('[data-match-slot]')];
+  slots.forEach(slot => {
+    slot.addEventListener('click', () => {
+      if (selectedPiece) {
+        placePiece(selectedPiece, slot);
+      } else {
+        const piece = slot.querySelector('[data-option-id]');
+        if (piece) returnToBank(piece);
+      }
+    });
+    slot.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        slot.click();
+      }
+    });
+    slot.addEventListener('dragover', event => {
+      event.preventDefault();
+      slot.classList.add('is-over');
+    });
+    slot.addEventListener('dragleave', () => slot.classList.remove('is-over'));
+    slot.addEventListener('drop', event => {
+      event.preventDefault();
+      slot.classList.remove('is-over');
+      const optionId = event.dataTransfer.getData('text/plain');
+      const piece = pieces.find(item => item.dataset.optionId === optionId);
+      if (piece) placePiece(piece, slot);
+    });
+  });
+  bank.addEventListener('dragover', event => event.preventDefault());
+  bank.addEventListener('drop', event => {
+    event.preventDefault();
+    const optionId = event.dataTransfer.getData('text/plain');
+    const piece = pieces.find(item => item.dataset.optionId === optionId);
+    if (piece) returnToBank(piece);
+  });
 
   checkButton.addEventListener('click', () => {
-    const complete = selects.every(select => select.value);
+    const complete = slots.every(slot => slot.querySelector('[data-option-id]'));
     if (!complete) {
       feedback.textContent = `Selecciona una opción en las ${rows.length} situaciones.`;
       return;
@@ -94,10 +368,11 @@ document.querySelectorAll('[data-matching]').forEach(matching => {
 
     let correctCount = 0;
     rows.forEach(row => {
-      const select = row.querySelector('select');
-      const correct = select.value === select.dataset.match;
-      row.classList.remove('is-correct', 'is-wrong');
-      row.classList.add(correct ? 'is-correct' : 'is-wrong');
+      const slot = row.querySelector('[data-match-slot]');
+      const piece = slot.querySelector('[data-option-id]');
+      const correct = piece.dataset.matchValue === slot.dataset.match;
+      slot.classList.remove('is-correct', 'is-wrong');
+      slot.classList.add(correct ? 'is-correct' : 'is-wrong');
       if (correct) correctCount++;
     });
 
@@ -107,10 +382,13 @@ document.querySelectorAll('[data-matching]').forEach(matching => {
   });
 
   resetButton.addEventListener('click', () => {
-    selects.forEach(select => {
-      select.value = '';
+    pieces.forEach(piece => {
+      bank.appendChild(piece);
     });
-    rows.forEach(row => row.classList.remove('is-correct', 'is-wrong'));
+    slots.forEach(slot => {
+      clearSlot(slot);
+    });
+    clearSelection();
     feedback.textContent = '';
   });
 });

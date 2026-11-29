@@ -13,6 +13,7 @@ const listaCapsulas = [
     capsulaNormalizacionBD,
     capsulaLenguajeSQL,
     capsulaSQLvsNoSQL,
+    capsulaSqlCrud,
     capsulaGestion, 
     capsulaInvestigacion
 ];
