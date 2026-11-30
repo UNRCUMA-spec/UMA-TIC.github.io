@@ -34,13 +34,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -92,6 +85,19 @@
           <p>El cuerpo, la identidad y las expectativas sociales son aspectos relacionados, pero no equivalentes. Antes de atribuir una tarea o capacidad a alguien, considera a la persona y la situación, no un estereotipo.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>Una mirada interseccional</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Experiencias que se cruzan</h3>
+            <p>El género interactúa con otras condiciones, como la edad, la discapacidad, el origen étnico, la lengua y la situación económica. Estas dimensiones pueden influir juntas en el acceso a oportunidades, pero no producen la misma experiencia para todas las personas.</p>
+          </div>
+          <div class="note">
+            <h3>Evitar generalizaciones</h3>
+            <p>Antes de explicar una diferencia, observa el contexto y escucha a las personas involucradas. Usa información pertinente y evita atribuir capacidades, intereses o necesidades a alguien únicamente por pertenecer a un grupo.</p>
+          </div>
+        </div>
+      </section>
       <section id="actividad">
         <h2>Actividad: distingue los conceptos</h2>
         <p>Selecciona una respuesta en cada situación y revisa la explicación.</p>
@@ -121,6 +127,25 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="sexo-genero-roles">
+          <h3>Rompecabezas: relaciona cada concepto</h3>
+          <p class="puzzle-instructions">Coloca cada descripción junto al concepto que corresponde.</p>
+          <div class="puzzle-preview" aria-label="Conceptos de sexo y género">
+            <span class="puzzle-slot" data-slot data-correct="sex">Sexo</span>
+            <span class="puzzle-slot" data-slot data-correct="identity">Género e identidad</span>
+            <span class="puzzle-slot" data-slot data-correct="roles">Roles sociales</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Descripciones disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="roles">Expectativas sociales sobre tareas y comportamientos</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="sex">Características corporales y sus variaciones</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="identity">Vivencia personal con que alguien reconoce su género</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>

@@ -31,13 +31,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -89,6 +82,20 @@
           <p>Una buena revisión pregunta si cada idea se entiende, se relaciona con el propósito y está respaldada. Las normas de citación se aplican también al parafrasear.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>Construir párrafos fáciles de seguir</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Una idea central por párrafo</h3>
+            <p>Comienza con una oración que indique el punto que desarrollarás. Después explica la idea con razones, datos o ejemplos pertinentes y cierra mostrando cómo se relaciona con el propósito del texto.</p>
+          </div>
+          <div class="note">
+            <h3>Conectores con intención</h3>
+            <p>Usa conectores para expresar relaciones reales: contraste, causa, consecuencia o ejemplo. Añadir “por lo tanto” no demuestra una consecuencia si las ideas anteriores no la sostienen; revisa también que cada pronombre tenga un referente claro.</p>
+          </div>
+        </div>
+        <p>Una revisión útil empieza por el propósito y el orden de las ideas; después comprueba la claridad de cada oración, la puntuación y la ortografía. Al final, verifica las citas y que las fuentes consultadas aparezcan donde corresponde.</p>
+      </section>
       <section id="actividad">
         <h2>Actividad: mejora la redacción</h2>
         <p>Selecciona una respuesta en cada pregunta y revisa la explicación.</p>
@@ -118,6 +125,27 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="revision-academica">
+          <h3>Rompecabezas: revisa un texto académico</h3>
+          <p class="puzzle-instructions">Ordena las etapas para mejorar un texto sin perder su propósito.</p>
+          <div class="puzzle-preview" aria-label="Etapas de revisión de un texto">
+            <span class="puzzle-slot" data-slot data-correct="purpose">Definir propósito y audiencia</span>
+            <span class="puzzle-slot" data-slot data-correct="draft">Redactar las ideas</span>
+            <span class="puzzle-slot" data-slot data-correct="coherence">Revisar coherencia y organización</span>
+            <span class="puzzle-slot" data-slot data-correct="edit">Editar y verificar las fuentes</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Piezas disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="coherence">Comprobar que las ideas se relacionen con el propósito</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="edit">Corregir ambigüedades y atribuir las ideas consultadas</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="purpose">Aclarar qué se quiere comunicar y a quién</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="draft">Organizar las ideas en un primer borrador</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>

@@ -33,13 +33,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -91,6 +84,20 @@
           <p>Reducir, reutilizar y reparar puede ayudar, pero las decisiones de consumo están condicionadas por la oferta y la infraestructura. El cambio individual funciona mejor junto con cambios organizacionales y públicos.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>No todas las huellas miden lo mismo</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Huella ecológica</h3>
+            <p>Relaciona la demanda humana de recursos y la capacidad de los ecosistemas para regenerarlos y absorber determinados residuos. Es un indicador agregado: no describe por sí solo todos los efectos de un producto ni las condiciones de quienes lo fabricaron.</p>
+          </div>
+          <div class="note">
+            <h3>Huella de carbono y huella hídrica</h3>
+            <p>La huella de carbono estima emisiones de gases de efecto invernadero; la huella hídrica analiza el uso y la contaminación del agua según el método aplicado. Sus límites y unidades son distintos, por lo que no conviene comparar sus cifras como si fueran la misma medida.</p>
+          </div>
+        </div>
+        <p>Al comparar productos, revisa qué etapas y efectos incluye cada cálculo: extracción, fabricación, transporte, uso y disposición final. Una cifra aislada sin método, periodo ni límites claros puede dar una impresión incompleta.</p>
+      </section>
       <section id="actividad">
         <h2>Actividad: elige con perspectiva de ciclo de vida</h2>
         <p>Selecciona una respuesta en cada pregunta y revisa la explicación.</p>
@@ -120,6 +127,27 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="ciclo-de-vida">
+          <h3>Rompecabezas: ordena el ciclo de vida de un producto</h3>
+          <p class="puzzle-instructions">Coloca las acciones en un orden que prolongue el uso y reduzca residuos.</p>
+          <div class="puzzle-preview" aria-label="Ciclo de vida del producto">
+            <span class="puzzle-slot" data-slot data-correct="choose">Elegir con información</span>
+            <span class="puzzle-slot" data-slot data-correct="use">Usar y cuidar</span>
+            <span class="puzzle-slot" data-slot data-correct="repair">Reparar o reutilizar</span>
+            <span class="puzzle-slot" data-slot data-correct="end">Reciclar o desechar adecuadamente</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Piezas disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="end">Reciclar o desechar de forma adecuada</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="repair">Reparar o reutilizar cuando sea posible</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="choose">Elegir con información sobre su duración e impacto</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="use">Usar y cuidar el producto</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>

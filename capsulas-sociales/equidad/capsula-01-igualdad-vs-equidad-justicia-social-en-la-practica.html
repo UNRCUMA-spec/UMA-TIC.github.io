@@ -30,13 +30,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -88,6 +81,20 @@
           <p>La equidad no consiste en tratar a alguien como menos capaz. Consiste en identificar y remover barreras, respetar derechos y proporcionar apoyos pertinentes.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>Diseñar apoyos justos</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Diseño para más personas</h3>
+            <p>El diseño universal busca que espacios, materiales y servicios sean utilizables por la mayor diversidad de personas desde el inicio. Por ejemplo, ofrecer documentos digitales estructurados y legibles beneficia a quienes usan tecnologías de asistencia y facilita la lectura a todo el grupo.</p>
+          </div>
+          <div class="note">
+            <h3>Ajustes según la barrera</h3>
+            <p>Si el diseño general no resuelve una necesidad concreta, puede requerirse un ajuste individual. Conviene consultarlo con la persona, proteger su privacidad y mantener el objetivo esencial de la actividad mientras se cambia una condición que impedía participar.</p>
+          </div>
+        </div>
+        <p>La equidad se comprueba observando si el apoyo funciona y permite ejercer derechos en condiciones justas; no basta con ofrecerlo si la barrera permanece.</p>
+      </section>
       <section id="actividad">
         <h2>Actividad: distingue igualdad y equidad</h2>
         <p>Selecciona una respuesta en cada pregunta y revisa la explicación.</p>
@@ -117,6 +124,27 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="respuesta-equitativa">
+          <h3>Rompecabezas: responde con equidad</h3>
+          <p class="puzzle-instructions">Ordena los pasos para atender una barrera sin cambiar el objetivo de aprendizaje.</p>
+          <div class="puzzle-preview" aria-label="Pasos para una respuesta equitativa">
+            <span class="puzzle-slot" data-slot data-correct="identify">Identificar la barrera</span>
+            <span class="puzzle-slot" data-slot data-correct="consult">Consultar a la persona</span>
+            <span class="puzzle-slot" data-slot data-correct="support">Elegir un apoyo pertinente</span>
+            <span class="puzzle-slot" data-slot data-correct="review">Revisar la participación</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Piezas disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="support">Ofrecer un formato accesible para la misma actividad</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="review">Comprobar si el apoyo permite participar</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="identify">Reconocer qué barrera impide el acceso</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="consult">Preguntar a la persona qué necesita</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>

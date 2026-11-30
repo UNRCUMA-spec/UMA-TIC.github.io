@@ -42,13 +42,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -100,6 +93,20 @@
           <p>Una iniciativa responsable identifica quién se verá afectado, escucha perspectivas diversas y rinde cuentas por las decisiones y recursos que administra.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>De una inquietud a una acción colectiva</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Organizar la participación</h3>
+            <p>Define el problema con las personas afectadas, identifica qué institución o grupo puede atenderlo y elige un canal adecuado, como una consulta pública, un comité vecinal o una solicitud formal. Acordar responsables y tiempos ayuda a dar seguimiento.</p>
+          </div>
+          <div class="note">
+            <h3>Participar con cuidado</h3>
+            <p>Verifica la información antes de compartirla, facilita la participación de quienes suelen quedar fuera y evita publicar datos personales sin autorización. Mantén el diálogo respetuoso y usa mecanismos pacíficos y legales.</p>
+          </div>
+        </div>
+        <p>La acción ciudadana puede vigilar, proponer y colaborar, pero no sustituye las obligaciones de las autoridades ni garantiza por sí sola una solución. Comunicar acuerdos, avances y límites permite que la comunidad evalúe qué sigue.</p>
+      </section>
       <section id="actividad">
         <h2>Actividad: participa con responsabilidad</h2>
         <p>Selecciona una respuesta en cada pregunta y revisa la explicación.</p>
@@ -129,6 +136,27 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="participacion-ciudadana">
+          <h3>Rompecabezas: organiza una participación responsable</h3>
+          <p class="puzzle-instructions">Acomoda los pasos para impulsar una iniciativa comunitaria con responsabilidad.</p>
+          <div class="puzzle-preview" aria-label="Pasos de participación ciudadana">
+            <span class="puzzle-slot" data-slot data-correct="inform">Informarse</span>
+            <span class="puzzle-slot" data-slot data-correct="consult">Consultar a la comunidad</span>
+            <span class="puzzle-slot" data-slot data-correct="agree">Proponer y acordar acciones</span>
+            <span class="puzzle-slot" data-slot data-correct="report">Informar y dar seguimiento</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Piezas disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="agree">Construir propuestas y acuerdos con el grupo</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="report">Publicar avances, gastos y asuntos pendientes</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="inform">Revisar información y antecedentes confiables</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="consult">Escuchar a quienes usan o reciben efectos del espacio</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>

@@ -38,13 +38,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -96,6 +89,20 @@
           <p>Los pilares se complementan: una iniciativa puede tener un buen resultado ambiental, pero necesita considerar también la justicia social y su viabilidad económica.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>Analizar decisiones y sus efectos</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Reconocer beneficios y costos</h3>
+            <p>Una propuesta puede mejorar un indicador y, al mismo tiempo, generar costos para otro grupo o ecosistema. Pregunta quién recibe los beneficios, quién asume los costos y qué efectos podrían aparecer a largo plazo.</p>
+          </div>
+          <div class="note">
+            <h3>Usar los ODS como orientación</h3>
+            <p>Los Objetivos de Desarrollo Sostenible están conectados y sirven como marco para ordenar preguntas y metas. Para aplicarlos, traduce el objetivo general a necesidades locales, establece una línea de referencia y elige indicadores que permitan revisar avances.</p>
+          </div>
+        </div>
+        <p>Por ejemplo, una solución de transporte puede reducir emisiones y mejorar el acceso al campus, pero también requiere evaluar su costo, seguridad, frecuencia y accesibilidad. La sostenibilidad implica revisar el conjunto de esos efectos, no solo el beneficio más visible.</p>
+      </section>
       <section id="actividad">
         <h2>Actividad: conecta las dimensiones</h2>
         <p>Selecciona una respuesta en cada pregunta y revisa la explicación.</p>
@@ -125,6 +132,27 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="decision-sostenible">
+          <h3>Rompecabezas: construye una decisión sostenible</h3>
+          <p class="puzzle-instructions">Ordena los pasos para proponer una respuesta sostenible.</p>
+          <div class="puzzle-preview" aria-label="Proceso de decisión sostenible">
+            <span class="puzzle-slot" data-slot data-correct="need">Definir una necesidad</span>
+            <span class="puzzle-slot" data-slot data-correct="voice">Consultar a las personas afectadas</span>
+            <span class="puzzle-slot" data-slot data-correct="impact">Evaluar los tres pilares</span>
+            <span class="puzzle-slot" data-slot data-correct="review">Dar seguimiento y ajustar</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Piezas disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="impact">Evaluar impactos ambientales, sociales y económicos</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="review">Dar seguimiento a resultados y ajustar</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="need">Definir la necesidad del entorno</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="voice">Consultar a las personas afectadas</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>

@@ -28,13 +28,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -86,6 +79,20 @@
           <p>Una postura clara necesita razones verificables. En la conversación, asertividad no significa agresividad: se puede disentir, escuchar y responder con respeto.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>Revisar la solidez de un argumento</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Evaluar la evidencia</h3>
+            <p>Comprueba quién produjo la información, cuándo se publicó, qué método utilizó y si sus datos corresponden a la población o situación que discutes. Distingue lo que la fuente observa de la interpretación que hace quien argumenta.</p>
+          </div>
+          <div class="note">
+            <h3>Considerar otras posturas</h3>
+            <p>Reconoce una objeción relevante y responde a sus razones, no a características personales de quien la plantea. Evita presentar una coincidencia como prueba de causalidad o seleccionar solo los datos que favorecen tu tesis.</p>
+          </div>
+        </div>
+        <p>En una conversación, puedes pedir una fuente, preguntar cómo se obtuvo un dato o resumir la postura de la otra persona antes de contestar. Estas acciones ayudan a mantener el desacuerdo centrado en las ideas.</p>
+      </section>
       <section id="actividad">
         <h2>Actividad: construye y comunica una postura</h2>
         <p>Selecciona una respuesta en cada pregunta y revisa la explicación.</p>
@@ -115,6 +122,27 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="discurso-argumentativo">
+          <h3>Rompecabezas: organiza un argumento</h3>
+          <p class="puzzle-instructions">Acomoda las partes para construir un discurso argumentativo claro.</p>
+          <div class="puzzle-preview" aria-label="Estructura del argumento">
+            <span class="puzzle-slot" data-slot data-correct="thesis">Tesis</span>
+            <span class="puzzle-slot" data-slot data-correct="reason">Razón o argumento</span>
+            <span class="puzzle-slot" data-slot data-correct="evidence">Evidencia pertinente</span>
+            <span class="puzzle-slot" data-slot data-correct="conclusion">Conclusión</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Piezas disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="evidence">Respaldar la razón con información verificable</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="conclusion">Cerrar retomando la postura y sus razones</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="thesis">Presentar la postura central</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="reason">Explicar por qué se sostiene esa postura</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>

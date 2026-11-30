@@ -18,6 +18,15 @@ const listaCapsulas = [
     capsulaInvestigacion
 ];
 
+const ordenMateriasSociales = [
+    'Perspectiva de género',
+    'Desarrollo sostenible',
+    'Expresión oral y escrita',
+    'Equidad',
+    'Responsabilidad social',
+    'APA 7'
+];
+
 function navegarA(idSeccion) {
     document.querySelectorAll('.seccion-pagina').forEach(sec => sec.classList.add('hidden'));
     
@@ -72,6 +81,14 @@ function filtrarCapsulas() {
         return cumpleArea && cumpleFormato && coincideTexto;
     });
 
+    const esCatalogoSocial = area === 'Humanidades, ciencias sociales y formación ética';
+    if(esCatalogoSocial) {
+        filtradas.sort((a, b) =>
+            ordenMateriasSociales.indexOf(a.materia) - ordenMateriasSociales.indexOf(b.materia) ||
+            a.id - b.id
+        );
+    }
+
     grid.innerHTML = '';
     if(filtradas.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">
@@ -81,6 +98,7 @@ function filtrarCapsulas() {
         return;
     }
 
+    let materiaActual = null;
     filtradas.forEach(cap => {
         let colorHeader = 'bg-slate-800 border-slate-600 text-amber-200';
         let colorBoton = 'bg-slate-800 hover:bg-slate-900 border-slate-700 text-white';
@@ -114,6 +132,15 @@ function filtrarCapsulas() {
             colorHeader = 'bg-rose-900 border-rose-500/40 text-amber-200';
             colorBoton = 'bg-rose-600 hover:bg-rose-700 border-rose-400 text-white';
             colorFormato = 'text-rose-700';
+        }
+
+        if(esCatalogoSocial && cap.materia !== materiaActual) {
+            grid.innerHTML += `
+                <div class="col-span-full border-b border-emerald-200 pb-2 pt-4">
+                    <h3 class="text-xl font-bold text-emerald-900">${cap.materia}</h3>
+                </div>
+            `;
+            materiaActual = cap.materia;
         }
 
         grid.innerHTML += `

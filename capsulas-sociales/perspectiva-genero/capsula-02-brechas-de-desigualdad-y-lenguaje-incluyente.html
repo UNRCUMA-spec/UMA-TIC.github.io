@@ -32,13 +32,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -90,6 +83,20 @@
           <p>La comunicación incluyente ayuda a representar y tratar a las personas con respeto; por sí sola no elimina una brecha. También hace falta revisar reglas, recursos, decisiones y condiciones de participación.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>Cómo analizar una brecha con cuidado</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Elegir indicadores comparables</h3>
+            <p>Define qué quieres observar —por ejemplo, acceso a ascensos o distribución de tareas— y compara periodos, funciones y criterios equivalentes. Los datos cuantitativos muestran patrones, pero por sí solos no explican sus causas.</p>
+          </div>
+          <div class="note">
+            <h3>Combinar evidencia y experiencias</h3>
+            <p>Contrasta los registros con entrevistas o consultas para entender cómo operan las reglas en la práctica. Si desglosas datos por grupos, protege la privacidad y evita publicar resultados que permitan identificar a personas.</p>
+          </div>
+        </div>
+        <p>Una vez identificadas posibles causas, acuerda una acción, responsables y una fecha para revisar si cambió el acceso o el trato. Comunicar con lenguaje incluyente acompaña este trabajo; no sustituye la revisión de las condiciones que generan la desigualdad.</p>
+      </section>
       <section id="actividad">
         <h2>Actividad: identifica una opción incluyente</h2>
         <p>Selecciona una respuesta en cada situación y revisa la explicación.</p>
@@ -119,6 +126,27 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="atencion-brechas">
+          <h3>Rompecabezas: atiende una brecha con evidencia</h3>
+          <p class="puzzle-instructions">Ordena las acciones para comprender y reducir una desigualdad.</p>
+          <div class="puzzle-preview" aria-label="Pasos para analizar una brecha">
+            <span class="puzzle-slot" data-slot data-correct="signal">Detectar una señal</span>
+            <span class="puzzle-slot" data-slot data-correct="investigate">Investigar contexto y datos</span>
+            <span class="puzzle-slot" data-slot data-correct="review">Revisar reglas y oportunidades</span>
+            <span class="puzzle-slot" data-slot data-correct="act">Aplicar y evaluar cambios</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Piezas disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="review">Examinar criterios y distribución de responsabilidades</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="act">Probar una acción incluyente y medir sus resultados</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="signal">Observar una diferencia persistente entre grupos</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="investigate">Escuchar experiencias y verificar información</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>

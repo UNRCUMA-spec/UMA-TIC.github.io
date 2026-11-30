@@ -36,13 +36,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -94,6 +87,20 @@
           <p>La responsabilidad social no es solo donación o publicidad: está vinculada con cómo se toman decisiones y cómo se gestionan los impactos de forma verificable.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>Pasar de compromisos a resultados</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Priorizar impactos relevantes</h3>
+            <p>Una organización puede revisar sus actividades y relaciones —incluidas compras, proveedores, condiciones laborales y efectos ambientales— para identificar dónde puede causar, contribuir o estar vinculada con impactos importantes. El diálogo con las personas afectadas ayuda a establecer prioridades.</p>
+          </div>
+          <div class="note">
+            <h3>Medir y corregir</h3>
+            <p>Define una situación inicial, objetivos, responsables e indicadores comprensibles. Por ejemplo, además de contar talleres de capacitación, revisa quién pudo acceder, qué cambió y qué obstáculos continúan.</p>
+          </div>
+        </div>
+        <p>La transparencia incluye informar resultados y limitaciones, atender daños cuando corresponda y explicar las medidas correctivas. Una donación o campaña puede ser valiosa, pero no demuestra por sí sola que la organización gestione responsablemente sus impactos cotidianos.</p>
+      </section>
       <section id="actividad">
         <h2>Actividad: evalúa una iniciativa organizacional</h2>
         <p>Selecciona una respuesta en cada pregunta y revisa la explicación.</p>
@@ -123,6 +130,27 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="gestion-responsable">
+          <h3>Rompecabezas: planifica una iniciativa responsable</h3>
+          <p class="puzzle-instructions">Ordena las acciones para gestionar y comunicar los impactos de una organización.</p>
+          <div class="puzzle-preview" aria-label="Gestión de una iniciativa responsable">
+            <span class="puzzle-slot" data-slot data-correct="impact">Identificar impactos</span>
+            <span class="puzzle-slot" data-slot data-correct="listen">Escuchar a los grupos involucrados</span>
+            <span class="puzzle-slot" data-slot data-correct="plan">Definir objetivos y acciones</span>
+            <span class="puzzle-slot" data-slot data-correct="report">Publicar evidencias y avances</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Piezas disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="plan">Establecer metas, responsables y acciones medibles</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="report">Informar resultados, límites y pendientes</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="impact">Reconocer efectos laborales, sociales y ambientales</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="listen">Consultar a las personas y comunidades afectadas</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>

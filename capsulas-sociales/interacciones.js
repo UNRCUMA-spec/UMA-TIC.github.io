@@ -511,7 +511,7 @@ document.querySelectorAll('[data-puzzle]').forEach(puzzle => {
       });
 
       feedback.textContent = correct
-        ? 'Correcto. Las piezas forman la estructura adecuada en APA 7.'
+        ? 'Correcto. Las piezas forman la secuencia adecuada.'
         : 'No todavía. Observa el orden y vuelve a intentarlo.';
     });
 });

@@ -32,13 +32,6 @@
         </svg>
       </figure>
     </header>
-    <nav aria-label="Secciones de la cápsula">
-      <a href="#introduccion">Introducción</a>
-      <a href="#conceptos">Conceptos</a>
-      <a href="#ejemplos">Ejemplos cotidianos</a>
-      <a href="#actividad">Actividad</a>
-      <a href="#fuentes">Fuentes</a>
-    </nav>
     <main>
       <section id="introduccion">
         <h2>Introducción</h2>
@@ -90,6 +83,20 @@
           <p>La inclusión se evalúa por el acceso, la participación y la capacidad de aportar, no solo por la presencia de personas diversas en un espacio.</p>
         </details>
       </section>
+      <section id="ampliacion">
+        <h2>Revisar barreras en distintos entornos</h2>
+        <div class="grid">
+          <div class="note">
+            <h3>Más allá del espacio físico</h3>
+            <p>Una barrera puede ser arquitectónica —como una entrada inaccesible—, digital —como un formulario que no funciona con teclado—, comunicativa —como un aviso sin lenguaje claro— o procedimental —como un plazo que no contempla ajustes necesarios.</p>
+          </div>
+          <div class="note">
+            <h3>Incluir desde el diseño</h3>
+            <p>Anticipa diferentes formas de acceder a la información y participar, prueba los materiales con personas usuarias y ofrece un canal sencillo para solicitar apoyos. Si una solución general no basta, acuerda un ajuste específico con quien lo necesita.</p>
+          </div>
+        </div>
+        <p>Al evaluar una actividad, revisa tres aspectos: quién puede acceder, quién puede participar de manera efectiva y quién puede aportar o tomar decisiones. La inclusión exige atender los obstáculos, no solo aumentar la asistencia.</p>
+      </section>
       <section id="actividad">
         <h2>Actividad: detecta y elimina barreras</h2>
         <p>Selecciona una respuesta en cada pregunta y revisa la explicación.</p>
@@ -119,6 +126,27 @@
           <button type="reset">Reintentar</button>
           <p data-result role="status"></p>
         </form>
+        <div class="puzzle" data-puzzle data-puzzle-name="entorno-inclusivo">
+          <h3>Rompecabezas: crea un entorno inclusivo</h3>
+          <p class="puzzle-instructions">Ordena las acciones para detectar y reducir una barrera de participación.</p>
+          <div class="puzzle-preview" aria-label="Proceso para reducir barreras">
+            <span class="puzzle-slot" data-slot data-correct="detect">Detectar la barrera</span>
+            <span class="puzzle-slot" data-slot data-correct="listen">Escuchar experiencias</span>
+            <span class="puzzle-slot" data-slot data-correct="adapt">Adaptar el entorno</span>
+            <span class="puzzle-slot" data-slot data-correct="evaluate">Revisar el acceso</span>
+          </div>
+          <div class="puzzle-pieces" data-piece-bank aria-label="Piezas disponibles">
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="adapt">Ajustar formatos o procedimientos para facilitar la participación</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="evaluate">Comprobar si todas las personas pueden participar</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="detect">Identificar qué obstáculo dificulta el acceso</button>
+            <button type="button" class="puzzle-piece" draggable="true" data-piece="listen">Consultar a quienes encuentran la barrera</button>
+          </div>
+          <div class="puzzle-actions">
+            <button type="button" data-puzzle-check>Comprobar rompecabezas</button>
+            <button type="button" class="puzzle-reset" data-puzzle-reset>Reintentar</button>
+          </div>
+          <p class="puzzle-feedback" data-puzzle-feedback role="status"></p>
+        </div>
       </section>
       <section id="fuentes">
         <h2>Fuentes de información</h2>
