@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Relación entre clientes y pedidos</title>
+  <desc id="descripcion">La tabla Pedidos referencia la llave primaria de Clientes mediante una llave foránea. Un cliente puede tener varios pedidos.</desc>
+  <defs>
+    <marker id="flecha" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" rx="28" fill="#f8fafc"/>
+  <text x="600" y="68" text-anchor="middle" fill="#172554" font-family="Arial, sans-serif" font-size="34" font-weight="700">Modelo relacional: clientes y pedidos</text>
+  <rect x="70" y="132" width="420" height="320" rx="18" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+  <path d="M70 150 Q70 132 88 132 H472 Q490 132 490 150 V198 H70 Z" fill="#0f766e"/>
+  <text x="280" y="176" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="27" font-weight="700">CLIENTES</text>
+  <rect x="94" y="224" width="372" height="56" rx="10" fill="#ccfbf1"/>
+  <text x="114" y="260" fill="#134e4a" font-family="Arial, sans-serif" font-size="22" font-weight="700">PK · id_cliente</text>
+  <text x="114" y="322" fill="#334155" font-family="Arial, sans-serif" font-size="22">nombre</text>
+  <text x="114" y="366" fill="#334155" font-family="Arial, sans-serif" font-size="22">correo</text>
+  <text x="280" y="420" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="17">Una fila representa un cliente</text>
+
+  <rect x="710" y="132" width="420" height="320" rx="18" fill="#fff" stroke="#4f46e5" stroke-width="3"/>
+  <path d="M710 150 Q710 132 728 132 H1112 Q1130 132 1130 150 V198 H710 Z" fill="#4338ca"/>
+  <text x="920" y="176" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="27" font-weight="700">PEDIDOS</text>
+  <rect x="734" y="224" width="372" height="56" rx="10" fill="#e0e7ff"/>
+  <text x="754" y="260" fill="#312e81" font-family="Arial, sans-serif" font-size="22" font-weight="700">PK · id_pedido</text>
+  <text x="754" y="322" fill="#334155" font-family="Arial, sans-serif" font-size="22">fecha</text>
+  <rect x="734" y="342" width="372" height="56" rx="10" fill="#eef2ff"/>
+  <text x="754" y="378" fill="#312e81" font-family="Arial, sans-serif" font-size="22" font-weight="700">FK · cliente_id</text>
+
+  <path d="M490 252 C560 252 630 370 710 370" fill="none" stroke="#4f46e5" stroke-width="5" marker-end="url(#flecha)"/>
+  <rect x="515" y="286" width="170" height="38" rx="19" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="600" y="312" text-anchor="middle" fill="#3730a3" font-family="Arial, sans-serif" font-size="17" font-weight="700">1 cliente → N pedidos</text>
+  <text x="600" y="492" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="19">Pedidos.cliente_id referencia Clientes.id_cliente</text>
+</svg>
