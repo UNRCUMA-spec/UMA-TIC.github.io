@@ -5,6 +5,207 @@ body {
     background-color: #f8fafc;
 }
 
+.capsule-hero {
+    background-image:
+        radial-gradient(ellipse at 18% 0%, rgb(183 44 78 / 28%), transparent 48%),
+        linear-gradient(135deg, #2a000e 0%, #171328 56%, #172554 100%);
+}
+
+.capsule-hero-glow {
+    position: absolute;
+    z-index: 0;
+    border-radius: 9999px;
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+.capsule-hero-glow--one {
+    top: -10rem;
+    right: 3%;
+    width: 28rem;
+    height: 28rem;
+    background: radial-gradient(circle, rgb(99 102 241 / 30%), transparent 68%);
+}
+
+.capsule-hero-glow--two {
+    bottom: -13rem;
+    left: 30%;
+    width: 25rem;
+    height: 25rem;
+    background: radial-gradient(circle, rgb(188 149 92 / 18%), transparent 68%);
+}
+
+.capsule-meta-chip {
+    display: inline-flex;
+    min-width: 9rem;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 0.9rem;
+    background: rgb(255 255 255 / 8%);
+    padding: 0.65rem 0.9rem;
+    color: white;
+    backdrop-filter: blur(8px);
+}
+
+.capsule-section {
+    scroll-margin-top: 6rem;
+    animation: capsule-section-enter 450ms ease-out both;
+}
+
+.capsule-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.capsule-section-number {
+    display: inline-flex;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: 0 0 2.8rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #5a0020, #4f46e5);
+    box-shadow: 0 8px 18px rgb(79 70 229 / 18%);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.capsule-route-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.65rem;
+    border-radius: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    color: #e2e8f0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    white-space: nowrap;
+}
+
+.capsule-route-link span {
+    color: #c4b5fd;
+    font-size: 0.65rem;
+    font-weight: 800;
+}
+
+.capsule-route-link:hover,
+.capsule-route-link:focus-visible {
+    transform: translateX(2px);
+    background: rgb(255 255 255 / 10%);
+    color: white;
+    outline: none;
+}
+
+.capsule-explanation strong {
+    color: #5a0020;
+    font-weight: 700;
+}
+
+.capsule-resource img:not(.video-thumbnail) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 0.9rem;
+}
+
+.capsule-resource iframe,
+.capsule-resource video {
+    max-width: 100%;
+    border-radius: 0.9rem;
+}
+
+.capsule-resource-caption {
+    max-width: 70rem;
+    margin: 0.8rem auto 0;
+    color: #475569;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.capsule-image-fallback {
+    display: grid;
+    min-height: 12rem;
+    place-items: center;
+    border: 1px dashed #94a3b8;
+    border-radius: 0.9rem;
+    background: #f1f5f9;
+    padding: 1.5rem;
+    color: #475569;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.capsule-video .video-thumbnail {
+    border-radius: 0;
+}
+
+.capsule-example-step-number {
+    display: inline-flex;
+    width: 1.6rem;
+    height: 1.6rem;
+    flex: 0 0 1.6rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #0369a1;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.capsule-example-code {
+    tab-size: 4;
+}
+
+.practice-answer-option.practice-answer--correct {
+    border-color: #059669;
+    background-color: #ecfdf5;
+    color: #065f46;
+}
+
+.practice-answer-option.practice-answer--incorrect {
+    border-color: #e11d48;
+    background-color: #fff1f2;
+    color: #9f1239;
+}
+
+.practice-answer-feedback.practice-feedback--success {
+    border: 1px solid #a7f3d0;
+    background: #ecfdf5;
+}
+
+.practice-answer-feedback.practice-feedback--error {
+    border: 1px solid #fecdd3;
+    background: #fff1f2;
+}
+
+@media (min-width: 1024px) {
+    .capsule-route-link {
+        display: flex;
+    }
+}
+
+@keyframes capsule-section-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .gradient-hero {
     background: linear-gradient(135deg, #5A0020 0%, #3d0015 100%);
 }
@@ -45,4 +246,88 @@ body {
     background: #5A0020;
     color: white;
     cursor: pointer;
+}
+
+.practice-card {
+    animation: practice-enter 450ms ease-out both;
+}
+
+.practice-sort-item,
+.practice-classify-item {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.practice-sort-item {
+    cursor: grab;
+}
+
+.practice-sort-item:hover,
+.practice-classify-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgb(30 41 59 / 12%);
+}
+
+.practice-sort-item:active {
+    cursor: grabbing;
+}
+
+.practice-classify-item.is-selected {
+    border-color: #4f46e5;
+    background-color: #eef2ff;
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 25%);
+}
+
+.practice-drop-zone:focus-within,
+.practice-drop-zone:hover {
+    border-color: #6366f1;
+    background-color: #eef2ff;
+}
+
+.practice-feedback--success {
+    color: #047857;
+    animation: practice-feedback-pop 250ms ease-out both;
+}
+
+.practice-feedback--error {
+    color: #b91c1c;
+}
+
+.practice-code {
+    tab-size: 4;
+}
+
+@keyframes practice-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes practice-feedback-pop {
+    from {
+        opacity: 0.5;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .capsule-section,
+    .capsule-route-link,
+    .practice-card,
+    .practice-sort-item,
+    .practice-classify-item,
+    .practice-feedback--success {
+        animation: none;
+        transition: none;
+    }
 }
