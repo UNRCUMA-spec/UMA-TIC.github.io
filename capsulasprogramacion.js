@@ -148,48 +148,69 @@ const capsulaQuéesVisualStudioCode= {
 };
  
 const capsulaCondicionales = {
-    id: 101,
-    titulo: "Condicionales (if / else)",
-    area: "Programación y desarrollo de software",
-    duracion: "8 min",
-    nivel: "Inicial",
-    formato: "Infografía",
-    tags: ["Python", "Condicionales", "Programación"],
-    explicacion: "Los condicionales permiten que un programa tome decisiones: ejecuta un bloque de código solo si se cumple una condición y otro si no se cumple. Aprende la sintaxis de if, elif y else y practica con ejemplos.",
-    recursoHtml: `<img src="recursos-visuales/visuales_caps_programacion/condicionales.png" alt="Infografía sobre condicionales if y else" class="w-full rounded-xl border border-slate-200">
-        <a href="recursos-visuales/visuales_caps_programacion/condicionales.html" target="_blank" rel="noopener" class="inline-block mt-4 px-4 py-2 rounded-lg bg-blue-700 text-white font-semibold">Abrir la práctica interactiva</a>`,
-    ejercicioPregunta: "¿Qué operador se usa para comprobar si dos valores son iguales?",
-    opciones: [
+    "id": 201,
+    "titulo": "Condicionales (if / else)",
+    "area": "Programación y desarrollo de software",
+    "duracion": "8 min",
+    "nivel": "Inicial",
+    "formato": "Infografía",
+    "tags": [
+        "Python",
+        "Condicionales",
+        "Programación"
+    ],
+    "explicacion": "Un programa necesita tomar decisiones: mostrar un mensaje u otro, aprobar o rechazar un dato, elegir un camino según lo que escribe la persona. Los condicionales hacen eso posible: ejecutan un bloque de código solo cuando se cumple una condición y otro cuando no se cumple.\n\nLa cápsula presenta la sintaxis de if, elif y else en Python y los operadores de comparación, como == para comprobar igualdad. Se apoya en ejemplos cortos para ver qué bloque se ejecuta en cada caso.\n\nDespués del contenido hay un ejercicio de arrastrar y soltar para relacionar cada situación con su respuesta. Es un tema base para cualquier materia de programación, porque casi todos los programas toman decisiones.",
+    "recursoHtml": "<img src=\"recursos-visuales/visuales_caps_programacion/condicionales.png\" alt=\"Infografía sobre condicionales if y else\" class=\"w-full rounded-xl border border-slate-200\">",
+    "ejercicioPregunta": "¿Qué operador se usa para comprobar si dos valores son iguales?",
+    "opciones": [
         "=",
         "==",
         "!=",
         "=>"
     ],
-    respuestaCorrecta: 1
+    "respuestaCorrecta": 1,
+    "imagenPortada": "recursos-visuales/portadas/portada-condicionales.png",
+    "imagenAlt": "Diagrama de una decisión: si se cumple la condición se ejecuta if; si no, else",
+    "practicaUrl": "recursos-visuales/visuales_caps_programacion/condicionales.html",
+    "referencias": [
+        "González Villa, J. y Lázaro Urrutia, D. (s. f.). <i>Tema 3. Ramificación e iteración</i> [Material de clase, asignatura Programación G1962]. OCW Universidad de Cantabria. <a href=\"https://ocw.unican.es/pluginfile.php/3551/course/section/3178/3_RamificacionIteracion.pdf\" target=\"_blank\" rel=\"noopener\">https://ocw.unican.es/pluginfile.php/3551/course/section/3178/3_RamificacionIteracion.pdf</a>",
+        "Python Software Foundation. (s. f.). <i>4. More control flow tools</i>. En <i>The Python tutorial</i> (Python 3.15.2 documentation). <a href=\"https://docs.python.org/3/tutorial/controlflow.html\" target=\"_blank\" rel=\"noopener\">https://docs.python.org/3/tutorial/controlflow.html</a>"
+    ]
 };
 const capsulaTiposDatos = {
-    id: 106,
-    titulo: "Variables y tipos de datos",
-    area: "Programación y desarrollo de software",
-    duracion: "7 min",
-    nivel: "Inicial",
-    formato: "Infografía",
-    tags: ["Python", "Variables", "Tipos de datos", "Programación"],
-    explicacion: "Una variable es una caja con nombre donde un programa guarda un dato. Conoce los cuatro tipos de datos básicos (texto, entero, decimal y booleano) y practica arrastrando cada tipo a su ejemplo.",
-    recursoHtml: `<img src="recursos-visuales/visuales_caps_programacion/tiposdedatos.png" alt="Infografía sobre variables y tipos de datos" class="w-full rounded-xl border border-slate-200">
-        <a href="recursos-visuales/visuales_caps_programacion/tipos-de-datos.html" target="_blank" rel="noopener" class="inline-block mt-4 px-4 py-2 rounded-lg bg-blue-700 text-white font-semibold">Abrir la práctica interactiva</a>`,
-    ejercicioPregunta: "¿Qué tipo de dato representa 3.14?",
-    opciones: [
+    "id": 206,
+    "titulo": "Variables y tipos de datos",
+    "area": "Programación y desarrollo de software",
+    "duracion": "7 min",
+    "nivel": "Inicial",
+    "formato": "Infografía",
+    "tags": [
+        "Python",
+        "Variables",
+        "Tipos de datos",
+        "Programación"
+    ],
+    "explicacion": "Cada dato que usa un programa tiene un tipo, y ese tipo determina qué se puede hacer con él. No es lo mismo sumar dos números que unir dos textos. Una variable es un nombre que guarda un dato para poder usarlo después.\n\nLa cápsula presenta los cuatro tipos básicos en Python: texto (cadena), entero, decimal (flotante) y booleano (verdadero o falso), cada uno con ejemplos. Muestra cómo reconocer el tipo de un valor a partir de cómo se escribe.\n\nAl final hay un ejercicio de arrastrar y soltar: se relaciona cada tipo con su ejemplo. Es un tema inicial para programación, útil antes de ver operaciones, condicionales o funciones.",
+    "recursoHtml": "<img src=\"recursos-visuales/visuales_caps_programacion/tiposdedatos.png\" alt=\"Infografía sobre variables y tipos de datos\" class=\"w-full rounded-xl border border-slate-200\">",
+    "ejercicioPregunta": "¿Qué tipo de dato representa 3.14?",
+    "opciones": [
         "Texto (String)",
         "Entero (Integer)",
         "Decimal (Float)",
         "Booleano (Boolean)"
     ],
-    respuestaCorrecta: 2
+    "respuestaCorrecta": 2,
+    "imagenPortada": "recursos-visuales/portadas/portada-tipos-de-datos.png",
+    "imagenAlt": "Cuatro cajas con ejemplos de texto, entero, decimal y booleano",
+    "practicaUrl": "recursos-visuales/visuales_caps_programacion/tipos-de-datos.html",
+    "referencias": [
+        "Python Software Foundation. (s. f.). <i>3. An informal introduction to Python</i>. En <i>The Python tutorial</i> (Python 3.15.2 documentation). <a href=\"https://docs.python.org/3/tutorial/introduction.html\" target=\"_blank\" rel=\"noopener\">https://docs.python.org/3/tutorial/introduction.html</a>",
+        "van Rossum, G. (2002). <i>PEP 285 – Adding a bool type</i>. Python Software Foundation. <a href=\"https://peps.python.org/pep-0285/\" target=\"_blank\" rel=\"noopener\">https://peps.python.org/pep-0285/</a>"
+    ]
 };
 
 const capsulaGitGithub = {
-    id: 108,
+    id: 301,
     titulo: "Git y GitHub: Control de Versiones",
     area: "Programación y desarrollo de software",
     duracion: "5 a 7 minutos",
