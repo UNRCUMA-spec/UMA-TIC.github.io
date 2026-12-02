@@ -7,7 +7,10 @@ const listaCapsulas = [
     capsulaSqlCrud,
     capsulaGestion, 
     capsulaInvestigacion,
-    capsulaQuéesVisualStudioCode
+    capsulaQuéesVisualStudioCode,
+    capsulaIA, 
+    capsulaSI,
+    capsulaBD
 ];
 
 function navegarA(idSeccion) {
