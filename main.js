@@ -7,6 +7,8 @@ const listaCapsulas = [
     capsulaGitGithub,
     Otros_datos_Git_GitHub,
     capsulaMatematicas, 
+    capsulaSistemaBinario,
+    capsulaReglaDeTres,
     capsulaRedes, 
     capsulaDatos,
     capsulaModeloRelacional,
@@ -18,6 +20,12 @@ const listaCapsulas = [
     capsulaSQLAgrupaciones,
     capsulaSQLSubconsultas,
     capsulaGestion, 
+    capsulaTripleRestriccion,
+    capsulaModelosIngresos,
+    capsulaMatrizEisenhower,
+    capsulaRutaCritica,
+    capsulaGobiernoTI,
+    capsulaInnovacion,
     capsulaInvestigacion
 ];
 
@@ -29,7 +37,7 @@ const ordenMateriasSociales = [
     'Responsabilidad social',
     'APA 7'
 ];
-const IDS_CAPSULAS_REDISSENADAS = new Set([8, 108, 10, 11, 12, 13, 14, 15, 16, 17]);
+const IDS_CAPSULAS_REDISSENADAS = new Set([8, 301, 10, 11, 12, 13, 14, 15, 16, 17]);
 const CLASES_DETALLE_CAPSULA = {
     anterior: {
         seccion: 'seccion-pagina hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10',
@@ -165,6 +173,7 @@ function filtrarCapsulas() {
                     <span class="text-[11px] font-semibold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded">${cap.area}</span>
                     <span class="text-xs text-slate-200"><i class="far fa-clock mr-1"></i>${cap.duracion}</span>
                 </div>
+                ${cap.imagenPortada ? `<img src="${cap.imagenPortada}" alt="${cap.imagenAlt || cap.titulo}" class="w-full h-40 object-cover border-b border-slate-200" loading="lazy">` : ''}
                 <div class="p-5 flex-grow flex flex-col justify-between">
                     <div>
                         <h3 class="font-bold text-slate-900 text-base group-hover:text-vino-800 transition mb-2">${cap.titulo}</h3>
@@ -856,7 +865,7 @@ function renderDetalleCapsulaAnterior(cap, preguntasEjercicio) {
                     <span class="bg-vino-800 text-white rounded-full w-6 h-6 inline-flex items-center justify-center text-xs mr-2">1</span>
                     Explicación Breve
                 </h3>
-                <p class="text-sm text-slate-700 leading-relaxed pl-8">${cap.explicacion}</p>
+                <p class="text-sm text-slate-700 leading-relaxed pl-8">${String(cap.explicacion).replace(/\n\n/g, '<br><br>')}</p>
             </div>
 
             <div class="space-y-2">
@@ -919,6 +928,12 @@ function renderDetalleCapsulaAnterior(cap, preguntasEjercicio) {
                 </div>
             </div>
 
+            ${cap.practicaUrl ? `
+                <div class="pl-8">
+                    <a href="${cap.practicaUrl}" target="_blank" rel="noopener" class="inline-block px-4 py-2 rounded-lg bg-slate-800 text-white text-sm font-semibold hover:bg-slate-900">Abrir la práctica interactiva</a>
+                </div>
+            ` : ''}
+
             ${cap.actividadInteractiva ? `
                 <div class="space-y-3">
                     <h3 class="text-base font-bold text-vino-900">Reto práctico</h3>
@@ -940,9 +955,7 @@ function renderDetalleCapsulaAnterior(cap, preguntasEjercicio) {
                     <ul class="pl-8 list-disc space-y-2 text-sm text-slate-700">
                         ${cap.referencias.map(referencia => `
                             <li>
-                                <a href="${referencia.url}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline hover:text-blue-900">
-                                    ${referencia.titulo}
-                                </a>
+                                ${typeof referencia === 'string' ? referencia : `<a href="${referencia.url}" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline hover:text-blue-900">${referencia.titulo}</a>`}
                             </li>
                         `).join('')}
                     </ul>
