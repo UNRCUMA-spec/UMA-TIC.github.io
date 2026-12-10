@@ -1,6 +1,6 @@
 const capsulasSociales = [
     {
-        id: 101,
+        id: 201,
         titulo: "Cómo citar y referenciar en APA 7",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "APA 7",
@@ -22,7 +22,7 @@ const capsulasSociales = [
         respuestaCorrecta: 1
     },
     {
-        id: 102,
+        id: 202,
         titulo: "Citas directas en APA 7",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "APA 7",
@@ -44,7 +44,7 @@ const capsulasSociales = [
         respuestaCorrecta: 1
     },
     {
-        id: 103,
+        id: 203,
         titulo: "Citas indirectas y paráfrasis en APA 7",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "APA 7",
@@ -66,7 +66,7 @@ const capsulasSociales = [
         respuestaCorrecta: 1
     },
     {
-        id: 104,
+        id: 204,
         titulo: "Uso de IA generativa en APA 7",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "APA 7",
@@ -88,7 +88,7 @@ const capsulasSociales = [
         respuestaCorrecta: 2
     },
     {
-        id: 105,
+        id: 205,
         titulo: "Los 3 pilares de la sostenibilidad y los ODS",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Desarrollo sostenible",
@@ -104,7 +104,7 @@ const capsulasSociales = [
         respuestaCorrecta: 0
     },
     {
-        id: 106,
+        id: 206,
         titulo: "Consumo responsable y huella ecológica",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Desarrollo sostenible",
@@ -120,7 +120,7 @@ const capsulasSociales = [
         respuestaCorrecta: 0
     },
     {
-        id: 107,
+        id: 207,
         titulo: "Igualdad vs. Equidad: Justicia social en la práctica",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Equidad",
@@ -136,7 +136,7 @@ const capsulasSociales = [
         respuestaCorrecta: 0
     },
     {
-        id: 108,
+        id: 208,
         titulo: "Inclusión y eliminación de barreras sociales",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Equidad",
@@ -152,7 +152,7 @@ const capsulasSociales = [
         respuestaCorrecta: 0
     },
     {
-        id: 109,
+        id: 209,
         titulo: "Estructura del discurso argumentativo y comunicación asertiva",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Expresión oral y escrita",
@@ -168,7 +168,7 @@ const capsulasSociales = [
         respuestaCorrecta: 0
     },
     {
-        id: 110,
+        id: 210,
         titulo: "Redacción académica y vicios del lenguaje",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Expresión oral y escrita",
@@ -184,7 +184,7 @@ const capsulasSociales = [
         respuestaCorrecta: 0
     },
     {
-        id: 111,
+        id: 211,
         titulo: "Conceptos clave: Sexo, género y roles sociales",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Perspectiva de género",
@@ -200,7 +200,7 @@ const capsulasSociales = [
         respuestaCorrecta: 0
     },
     {
-        id: 112,
+        id: 212,
         titulo: "Brechas de desigualdad y lenguaje incluyente",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Perspectiva de género",
@@ -216,7 +216,7 @@ const capsulasSociales = [
         respuestaCorrecta: 0
     },
     {
-        id: 113,
+        id: 213,
         titulo: "Ciudadanía activa y ética comunitaria",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Responsabilidad social",
@@ -232,7 +232,7 @@ const capsulasSociales = [
         respuestaCorrecta: 0
     },
     {
-        id: 114,
+        id: 214,
         titulo: "Responsabilidad Social Empresarial (RSE) y Universitaria",
         area: "Humanidades, ciencias sociales y formación ética",
         materia: "Responsabilidad social",
